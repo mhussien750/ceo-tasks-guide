@@ -22,3 +22,16 @@ Plus: automatic reminders and good habits.
 Screenshots are in `screenshots/` and use sample tasks for illustration.
 
 Maintained by Hussein – ERP, BI & Ops Analyst.
+
+---
+
+# Bloom Sync – User Guides (Arabic)
+
+Three guides in Modern Standard Arabic for the **Bloom Sync** Odoo app, in the `bloom-sync/` folder:
+
+- `bloom-sync/reps.html` – for representatives
+- `bloom-sync/managers.html` – for managers
+- `bloom-sync/finance.html` – for finance
+
+Start page: `bloom-sync/index.html` (on GitHub Pages: https://mhussien750.github.io/ceo-tasks-guide/bloom-sync/).
+Clinic names and amounts in the screenshots are blurred on purpose.
