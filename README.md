@@ -27,7 +27,7 @@ Maintained by Hussein – ERP, BI & Ops Analyst.
 
 # Bloom Sync – User Guides (Arabic)
 
-Three guides in Modern Standard Arabic for the **Bloom Sync** Odoo app, in the `bloom-sync/` folder:
+Three Arabic guides for the **Bloom Sync** Odoo app, in the `bloom-sync/` folder:
 
 - `bloom-sync/reps.html` – for representatives
 - `bloom-sync/managers.html` – for managers
