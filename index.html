@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CEO Tasks User Guide</title>
+<meta name="claude:search" content="A step-by-step user guide for the CEO Tasks app in Odoo, with screenshots of each screen. It shows how to open the app, read the dashboard, create a task, use the checklist, contacts and quotes, sub-tasks, stages and the calendar. Laid out like a printed training manual with numbered steps beside annotated screenshots.">
+<style>
+/* VOICE: calm training manual, clear and practical
+   IDEA: a printed onboarding booklet, one numbered step per spread
+   PICTURE: real Odoo screenshots framed like device screens
+   COLOUR and TYPE: white paper, ink, Bloom green #4e9f50 accent; Hanken Grotesk
+   LAYOUT: sticky section links, step text beside screenshot, stacks on phones */
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;800&display=swap');
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf8,#111613);--ink:light-dark(#18201b,#e7ece8);--mute:light-dark(#5d6a62,#9aa89f);--line:light-dark(#dfe4df,#26302a);--g:#4e9f50;--gs:light-dark(#e8f3e8,#18291b);--card:light-dark(#fff,#161d18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 'Hanken Grotesk',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--g);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+.hero p{font-size:17px;max-width:46ch;opacity:.95}
+.hero .shot{border:6px solid rgba(255,255,255,.25)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips span{background:rgba(255,255,255,.18);padding:5px 12px;border-radius:99px;font-size:14px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>CEO Tasks: how to use the app</h1>
+      <p>One place for every request from the CEO: what's needed, who asked, where it stands, and what it's waiting on. This guide walks through each screen in order.</p>
+      <div class="chips"><span>Dashboard</span><span>Create a task</span><span>Checklist</span><span>Contacts &amp; Quotes</span><span>Stages</span><span>Reminders</span></div>
+    </div>
+    <img class="shot" src="screenshots/03-kanban.jpg" alt="CEO Tasks board with tasks in New, In Progress and Done columns">
+  </div>
+</header>
+
+<style>
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .scroll{display:flex;gap:6px;max-width:1180px;margin:0 auto;padding:10px max(5vw,16px);overflow-x:auto}
+nav.toc a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:6px 12px;border-radius:99px;border:1px solid var(--line)}
+nav.toc a:hover,nav.toc a:focus-visible{border-color:var(--g);color:var(--g);outline:none}
+@media(max-width:900px){nav.toc{position:static}}
+</style>
+<nav class="toc"><div class="scroll">
+  <a href="#open">1. Open</a><a href="#dashboard">2. Dashboard</a><a href="#board">3. Board</a><a href="#create">4. Create</a><a href="#card">5. Task card</a><a href="#checklist">6. Checklist</a><a href="#subtasks">7. Sub-tasks</a><a href="#waiting">8. Waiting</a><a href="#quotes">9. Contacts &amp; Quotes</a><a href="#overdue">10. Overdue</a><a href="#calendar">11. Calendar</a><a href="#auto">Reminders</a><a href="#tips">Tips</a>
+</div></nav>
+
+<style>
+.step{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:clamp(20px,4vw,48px);align-items:start;padding-block:clamp(28px,4vw,48px);border-bottom:1px solid var(--line)}
+.step:nth-child(even) .txt{order:2}
+.num{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--g);color:#fff;font-weight:800;margin-bottom:12px}
+.step h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:10px}
+.step p{margin:0 0 12px;max-width:62ch}
+.step ul{margin:0 0 12px;padding-left:20px}
+.step li{margin:4px 0}
+.shot{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.18);background:#1b1f27}
+.note{background:var(--gs);border-left:4px solid var(--g);padding:10px 14px;border-radius:6px;font-size:15px}
+b{font-weight:600}
+@media(max-width:760px){.step{grid-template-columns:minmax(0,1fr)}.step:nth-child(even) .txt{order:0}}
+</style>
+<main class="band" style="padding-top:8px"><div class="wrap">
+
+<section class="step" id="open">
+  <div class="txt"><span class="num">1</span>
+    <h2>Open the app</h2>
+    <p>From the Odoo home screen, click <b>CEO Tasks</b> (the clipboard icon with a check mark).</p>
+    <p>Your other apps are <b>Bloom Partners</b>, <b>Bloom Inventory</b>, <b>BPG Internal</b> and <b>Approvals</b>.</p>
+    <p class="note">You only see your own tasks: the ones assigned to you, or the ones you requested.</p>
+  </div>
+  <img class="shot" src="screenshots/01-home.jpg" alt="Odoo home screen with the CEO Tasks app icon">
+</section>
+
+<section class="step" id="dashboard">
+  <div class="txt"><span class="num">2</span>
+    <h2>Check the Dashboard</h2>
+    <p><b>Dashboard</b> is the first menu. Start your day here.</p>
+    <ul>
+      <li><b>Open tasks, Overdue, Waiting, Done this month</b> at the top</li>
+      <li><b>Avg days to complete</b>: how long tasks take on average</li>
+      <li><b>Overdue by category</b>: where things are slipping</li>
+      <li><b>Tasks per month</b>: new vs done for the last 6 months</li>
+    </ul>
+  </div>
+  <img class="shot" src="screenshots/02-dashboard.jpg" alt="Dashboard with KPI cards and bar charts">
+</section>
+
+<section class="step" id="board">
+  <div class="txt"><span class="num">3</span>
+    <h2>Read the task board</h2>
+    <p>Click <b>Tasks</b>. Each column is a stage: <b>New → In Progress → Waiting → Done / Cancelled</b>.</p>
+    <ul>
+      <li>Drag a card to another column to change its stage</li>
+      <li>Each card shows the number (CEO-00001), the title, the category, the progress bar, the stars (priority) and the deadline</li>
+      <li>A <b>red deadline</b> means it's overdue</li>
+      <li>The buttons on the top right switch to List, Calendar, Pivot and Graph</li>
+    </ul>
+    <p class="note">The board shows main tasks only. Remove the "Main tasks only" filter in the search bar to see sub-tasks too.</p>
+  </div>
+  <img class="shot" src="screenshots/03-kanban.jpg" alt="Kanban board of CEO tasks by stage">
+</section>
+
+<section class="step" id="create">
+  <div class="txt"><span class="num">4</span>
+    <h2>Create a new task</h2>
+    <p>Click <b>New</b>, then fill in:</p>
+    <ul>
+      <li><b>Title</b>: what the CEO needs, in one line</li>
+      <li><b>Stars</b>: 1 = Important, 2 = Urgent</li>
+      <li><b>Source</b>: from the CEO directly, from a meeting, from a BPG Internal message, or created by you</li>
+      <li><b>Requested By</b>: the CEO by default. Change it to yourself for your own admin tasks</li>
+      <li><b>Category</b>, <b>Deadline</b>, <b>Office</b></li>
+      <li><b>BPG Internal Message</b>: pick the related message if there is one</li>
+    </ul>
+    <p>Then click the save icon (cloud). The task gets its number automatically, and today is set as the Date Received.</p>
+  </div>
+  <img class="shot" src="screenshots/04-new-task.jpg" alt="New task form with title and request fields">
+</section>
+
+<section class="step" id="card">
+  <div class="txt"><span class="num">5</span>
+    <h2>Understand the task card</h2>
+    <ul>
+      <li><b>Stage bar</b> (top right): click a stage to move the task</li>
+      <li><b>Request</b> (left): who asked, when, and why</li>
+      <li><b>Follow-up</b> (right): who's responsible, the deadline, what it's waiting on, and the progress</li>
+      <li><b>Tabs</b> at the bottom: Description, Checklist, Contacts &amp; Quotes, Sub-tasks</li>
+    </ul>
+    <p class="note">If a BPG Internal message is linked, a <b>BPG Internal</b> button appears at the top to open it directly.</p>
+  </div>
+  <img class="shot" src="screenshots/05-task-card.jpg" alt="Task card showing request and follow-up sections">
+</section>
+
+<section class="step" id="checklist">
+  <div class="txt"><span class="num">6</span>
+    <h2>Break it into steps with the Checklist</h2>
+    <p>Open the <b>Checklist</b> tab and click <b>Add a line</b> for each step.</p>
+    <ul>
+      <li>Turn the toggle on when a step is done</li>
+      <li>Add a due date or notes per step if needed</li>
+      <li>Drag the ⋮⋮ handle to reorder</li>
+    </ul>
+    <p class="note">The task's <b>Progress %</b> updates automatically from the checklist.</p>
+  </div>
+  <img class="shot" src="screenshots/06-checklist.jpg" alt="Checklist tab with toggles for each step">
+</section>
+
+<section class="step" id="subtasks">
+  <div class="txt"><span class="num">7</span>
+    <h2>Big projects: use Sub-tasks</h2>
+    <p>For a large request (for example a branch setup), create one main task. Then add smaller tasks under it in the <b>Sub-tasks</b> tab.</p>
+    <p>Each sub-task has its own stage, deadline, checklist and quotes. On a sub-task, the <b>Parent Task</b> field shows which project it belongs to.</p>
+  </div>
+  <img class="shot" src="screenshots/07-subtasks.jpg" alt="Sub-tasks tab listing a child task in Waiting">
+</section>
+
+<section class="step" id="waiting">
+  <div class="txt"><span class="num">8</span>
+    <h2>When you're waiting on someone</h2>
+    <p>Move the task to <b>Waiting</b> and write who or what you're waiting for in <b>Waiting On</b> (for example: "Lawyer's full proposal").</p>
+    <p>The app records <b>Waiting Since</b>. If the task is still waiting after <b>5 days</b>, you get a reminder to follow up.</p>
+  </div>
+  <img class="shot" src="screenshots/08-waiting.jpg" alt="Task in Waiting stage with Waiting On filled">
+</section>
+
+<section class="step" id="quotes">
+  <div class="txt"><span class="num">9</span>
+    <h2>Track suppliers in Contacts &amp; Quotes</h2>
+    <p>When a task involves contacting companies (banks, lawyers, offices, suppliers), add one line per company:</p>
+    <ul>
+      <li>Contact person, email / phone</li>
+      <li>Date contacted, date replied, next follow-up</li>
+      <li>Quoted amount and currency</li>
+      <li>Status: Not started → Contacted → Replied → Quote received → Selected / Rejected</li>
+    </ul>
+    <p class="note">This replaces the separate Google Sheet tabs for comparing quotes.</p>
+  </div>
+  <img class="shot" src="screenshots/09-contacts.jpg" alt="Contacts and quotes table comparing three law firms">
+</section>
+
+<section class="step" id="overdue">
+  <div class="txt"><span class="num">10</span>
+    <h2>Check Overdue &amp; Waiting</h2>
+    <p>This menu lists everything that's late or stuck in one view. Overdue tasks show in <b>red</b>.</p>
+    <p><b>My Tasks</b> shows only your open tasks.</p>
+  </div>
+  <img class="shot" src="screenshots/10-overdue.jpg" alt="List of overdue and waiting tasks, overdue row in red">
+</section>
+
+<section class="step" id="calendar">
+  <div class="txt"><span class="num">11</span>
+    <h2>See deadlines on the Calendar</h2>
+    <p><b>Calendar</b> shows each task on its deadline date, coloured by category. Click a task to open it.</p>
+  </div>
+  <img class="shot" src="screenshots/11-calendar.jpg" alt="Monthly calendar with tasks on their deadlines">
+</section>
+
+</div></main>
+
+<style>
+.auto{background:var(--card);border-block:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:20px}
+.grid div{border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--bg)}
+.grid h3{font-size:17px;margin-bottom:6px;color:var(--g)}
+.grid p{margin:0;font-size:15px;color:var(--mute)}
+.auto h2,.tips h2{font-size:clamp(26px,3vw,34px)}
+</style>
+<section class="band auto" id="auto"><div class="wrap">
+  <h2>What the app does for you automatically</h2>
+  <div class="grid">
+    <div><h3>Numbers &amp; dates</h3><p>Every new task gets a CEO-number and today's date. Done tasks record their completion date.</p></div>
+    <div><h3>Day before deadline</h3><p>You get a to-do reminder: "Due tomorrow".</p></div>
+    <div><h3>Deadline passed</h3><p>The task becomes Urgent, you get an "OVERDUE" reminder, and a note is added to the history.</p></div>
+    <div><h3>Waiting 5+ days</h3><p>You get a reminder to follow up, showing what the task is waiting on.</p></div>
+    <div><h3>Task done</h3><p>The person who requested it is notified automatically.</p></div>
+    <div><h3>Assigned to someone</h3><p>They become a follower and get a "New CEO task" to-do.</p></div>
+  </div>
+</div></section>
+
+<style>.tips ul{max-width:70ch;padding-left:20px}.tips li{margin:8px 0}</style>
+<section class="band tips" id="tips"><div class="wrap">
+  <h2>Good habits</h2>
+  <ul>
+    <li><b>Log every request the same day</b>, even quick ones. If it's in the app, it won't be forgotten.</li>
+    <li><b>Always set a deadline.</b> Reminders and the overdue alerts depend on it.</li>
+    <li><b>Keep "Waiting On" current</b> so anyone can see why a task is stuck.</li>
+    <li><b>Use the chatter</b> (Log note / Send message) at the bottom of each task for updates and attachments.</li>
+    <li><b>Formal letters, legalization and internal messages stay in BPG Internal.</b> Just link the message on the task.</li>
+    <li><b>Inventory stays in Bloom Inventory</b>, and partner orders stay in Bloom Partners.</li>
+  </ul>
+  <p style="color:var(--mute);font-size:14px">Screenshots use sample tasks for illustration. Questions: contact Hussein (ERP, BI &amp; Ops).</p>
+</div></section>
+
+</body>
+</html>
